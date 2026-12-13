@@ -4,7 +4,7 @@
 
 - 계기: drawing_lab_13 로컬 그림 124장이 "전체적으로 마음에 들지 않는다"는 지적. 원인은 ① 픽셀·꼬마 설정 시트를 참고 그림으로 붙여 화풍·체형이 따라온 것 ② 4단계 Lightning 설정 ③ 키우기 없이 832×1216 그대로 쓴 것.
 - **실행 파일 `qwen_local.py`**: 화질 단계 `--quality fast·high·max`(기본 high = 8steps LoRA 8단계), `--upscale 2`(4x-AnimeSharp로 키운 뒤 2배), 준비 검사에 LoRA·업스케일 파일 추가. 장당 약 95초.
-- **구도 규칙**: 전신 참고가 Picture 1이면 바스트·얼굴도 전신으로 나오는 것을 확인 → 얼굴 참고를 첫 번째로, `localize()`가 구도 낱말을 보면 "허리·다리·발 그리지 말 것" 줄을 자동으로 붙이고 'new full scene' 문구를 'new image'로.
+- **구도 규칙**: 전신 참고로 바스트·얼굴을 처음부터 만들면 참고 순서를 바꿔도 전신이 나오는 것을 확인 → 전신을 먼저 만들고 `out:` 한 장으로 구도만 바꿔 확대(1024×1024), `localize()`가 구도 낱말을 보면 "허리·다리·발 그리지 말 것" 줄을 자동으로 붙이고 'new full scene' 문구를 'new image'로.
 - **참고 그림 규칙**: fruitfly-lab-expressions `refs/qwen_local/`(로컬 전용 참고 그림)만 쓴다. 픽셀·꼬마 시트, 다른 옷을 입은 카드 그림 금지. 인물별 의상 고정값(하루 = 후드티 위 흰 가운 등) 명시.
 - **실행 순서**: 창마다 `conda activate` → ComfyUI `python main.py --listen 127.0.0.1 --port 8188`(자동 실행 등록 시 중복 금지) → `--dry-run` → `--limit 6 --variants 3`(`--limit`은 파일 수) → 전체.
 - **수위**: 공통 수위 기준(fruitfly `specs/CONTENT_RATING.md`) 연결, 온천 장면 어깨까지 허용과 요청문 문장.

@@ -54,9 +54,10 @@ zip 옆에 `<이름>_local` 폴더가 생긴다. 프롬프트는 실행할 때 �
 - 의상 고정값: 하루 = 라벤더 후드티(모자·흰 끈) 위에 흰 가운 + 걷은 청바지 + 라벤더 운동화 / 모아 = 흰 프릴 머리띠·왼쪽 귀 리본·체크 리본·카멜 카디건·흰 앞치마 / 시아 = 메이드복 + 긴 흰 앞치마, 머리 장식 없음 / 박사 = 흰 가운·검은 조끼·넥타이, 40세 안팎 성인 / 작화선생 = 남색 단발, 왼쪽 귀 연필, 소매 걷은 회색 셔츠.
 
 ## 구도 — 바스트·얼굴 그림
-- 전신 참고 그림이 첫 번째로 붙으면 바스트·얼굴을 요청해도 **전신이 나온다**(2026-12-13 확인).
-- 바스트·얼굴 그림은 **얼굴 참고를 Picture 1**, 전신(의상) 참고를 Picture 2로 붙인다. 첫 줄에 구도(`bust portrait from the chest up`, `close-up of the face`)를 쓴다.
-- `localize()`가 구도 낱말을 보면 "허리·다리·발을 그리지 말 것" 줄을 자동으로 붙인다.
+- 전신 참고 그림을 붙여 바스트·얼굴을 **처음부터** 만들면, 참고 순서를 바꾸고 구도 줄을 넣어도 **전신이 나온다**(2026-12-13 두 번 확인). 세로 캔버스도 전신을 부른다.
+- 그래서 바스트·얼굴은 **같은 인물의 전신 그림을 먼저 만들고, 그것 한 장만(`"refs": ["out:<전신 키>"]`) 붙여 구도만 바꾼다.** 크기는 `1024x1024`. 첫 줄은 `Same image of X, same character, same outfit, same anime style. Change only the framing: Zoom in to a bust portrait (top of the head to the middle of the chest)` 꼴, 둘째 줄에 `The waist, hands, legs and shoes are NOT visible.`
+- 전신 후보 중 다른 것을 골랐으면 그 파일을 원래 키 이름으로 바꾼 뒤 바스트·얼굴을 만든다.
+- `localize()`는 구도 낱말을 보면 "허리·다리·발 그리지 말 것" 줄을 덧붙인다(보조 장치).
 
 ## 로컬 프롬프트 규칙
 `localize()`(qwen_local.py)가 1·3·5번 일부를 자동으로 붙인다. 프롬프트를 쓸 때는 나머지를 직접 지킨다.
@@ -111,6 +112,6 @@ Not resembling any real person or famous character; no text, letters, numbers or
 | `out of memory` | 16GB 초과 | `--size 1024x1024`, 다른 프로그램 닫기, 그래도 나면 `--quality fast` |
 | `…8steps… 파일이 ComfyUI\models\loras 에 없습니다` / `4x-AnimeSharp… upscale_models 에 없습니다` | 고화질용 파일 누락 | ComfyUI를 끄고 `curl -L -o loras\Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors`, `curl -L -o upscale_models\4x-AnimeSharp.safetensors https://huggingface.co/Kim2091/AnimeSharp/resolve/main/4x-AnimeSharp.safetensors`(models 폴더에서, upscale_models는 mkdir) → ComfyUI 다시 켜기. 크기 0.85GB·33MB |
 | 오류 없이 장당 3분 넘게 걸림 | 그래픽 메모리가 넘쳐 시스템 메모리를 빌려 씀 | NVIDIA 제어판 Prefer No Sysmem Fallback 확인, `--quality fast`로 비교 |
-| 바스트·얼굴을 요청했는데 전신이 나옴 | 전신 참고가 Picture 1 | 얼굴 참고를 첫 번째로(위 '구도') |
+| 바스트·얼굴을 요청했는데 전신이 나옴 | 전신 참고로 처음부터 만듦, 세로 캔버스 | 전신을 먼저 만들고 `out:` 한 장으로 구도만 바꿈, 1024×1024(위 '구도') |
 | `'New-Item'은(는) ... 명령이 아닙니다` | PowerShell 명령을 cmd에 입력 | cmd 명령으로 안내 |
 | `File "<string>", line 1` | 두 명령이 한 줄로 붙음 | 한 줄씩 실행 |
