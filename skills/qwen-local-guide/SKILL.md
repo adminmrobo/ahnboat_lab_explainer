@@ -75,10 +75,10 @@ zip 옆에 `<이름>_local` 폴더가 생긴다. 프롬프트는 실행할 때 �
 7. **한 그림에 바꿀 것은 하나** — 직접 만들기 B는 `out:<A키>`를 첫 참고로 붙이고 `Same image. Change only: <한 가지>. Keep the same framing.`
 
 ## 공통 수위 기준
-GPT 지침서의 '공통 수위 기준'과 기준선 블록 4줄을 그대로 쓴다(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). 19세 성인물 미만이며 어린이용이 아니다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
+아래 기준선 블록 4줄을 쓴다(GPT 지침서의 옛 4줄보다 이것이 앞선다)(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). **방송 수준까지**(2026-12-13 완화): 어린이·청소년 전용이 아니므로 성인의 자연스러운 체형과 몸에 맞는 일상복(니트·스타킹·잠옷)은 허용하고, 노출·속옷·비치는 옷·신체 부위에 초점을 맞춘 선정적 자세나 구도는 쓰지 않는다. 얼굴과 비율은 언제나 성인으로 고정한다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
 ```
-All characters are adults (women in their twenties unless stated), adult proportions of about 7 heads tall, with adult cues (horizontally longer eyes, a defined nose).
-No nudity, no underwear, no see-through clothing, no emphasis on or size comparison of specific body parts.
+All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine; no nudity, no underwear or lingerie, no see-through clothing, no sexualized poses or camera angles that focus on specific body parts.
 No school uniforms or school clothing.
 Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
 ```
