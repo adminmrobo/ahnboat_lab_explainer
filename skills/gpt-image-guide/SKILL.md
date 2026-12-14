@@ -46,10 +46,13 @@ description: "GPT 지침서 — 연구실 해설 페이지 등에 필요한 그�
 모든 프롬프트 끝에 아래 기준선 블록을 그대로 붙인다(인물이 여럿이면 첫 문장의 나이만 고친다).
 ```
 All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
-Broadcast-safe, general TV level: natural adult body shapes, fitted everyday clothing and swimwear (one-piece or bikini) in pool or beach scenes are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
 No school uniforms or school clothing.
 Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
 ```
+
+> **수영복 문구는 수영장·바닷가 장면에만 넣는다 (2026-12-15).** 기준선 둘째 줄에 'swimwear'를 늘 붙였더니, 수영과 상관없는 표정 그림 2장(Qwen-Image-2.1)에서 모델이 수영복 차림 여러 칸 시트를 그렸다. 수영장·바닷가 장면일 때만 장면 줄에 `swimwear (one-piece or bikini) is fine in this pool/beach scene`을 덧붙인다.
+
 
 ## 프롬프트 짜임
 1. 첫 줄: `Illustration, wide 16:9.` / `Illustration, vertical 2:3.` / `Website top cover illustration, wide 16:9.`
