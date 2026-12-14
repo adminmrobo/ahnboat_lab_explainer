@@ -1,5 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Qwen-Image-Edit-2511(로컬 ComfyUI)로 그림을 만든다. 화질 단계(기본 8단계)와 2배 키우기가 들어 있다.
+"""로컬 ComfyUI로 그림을 만든다. 엔진 두 가지: Qwen-Image-Edit-2511(기본) · Qwen-Image-2.1(--engine 2.1).
+
+엔진 (--engine)
+  2511 : 기존 환경 (ComfyUI I:\\AI\\ComfyUI, 포트 8188). 아래 화질 단계·키우기 설명은 2511 기준.
+  2.1  : 새 환경 (ComfyUI I:\\AI\\ComfyUI_21, 포트 8189 자동). 결과는 out_21 폴더(2511 결과와 섞이지 않음).
+         화질 fast 12단계 · high 25단계(기본, 공식 템플릿) · max 40단계, cfg 1, euler/simple.
+         키우기 기본 끔(2.1은 2K까지 바로 그림). 참고 그림 최대 10장(첫 장이 바탕).
+         --keep-ref-size : 출력 크기를 첫 참고 그림에 맞춤(표정만 바꾸기 같은 편집). 없으면 --size·jobs의 size.
+         라이선스: Qwen Research License(연구·평가 목적에 한함). 비교 시험용.
+  예) python qwen_local.py --engine 2.1 --text "A cat reading a book" --size 1024x1024 --name t21
+      python qwen_local.py 꾸러미.zip --engine 2.1 --limit 2
 
 화질 단계 (--quality)
   fast : Lightning 4steps LoRA, 4단계 (장당 30~50초) — 이전 qwen_local.py와 같음
@@ -56,6 +66,16 @@ QUALITY = {"fast": ("Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
 NEG_MAX = "blurry, low quality, low resolution, pixelated, jagged edges, pixel art, text, letters, watermark, logo, extra fingers, deformed hands, character sheet, multiple views"
 UPSCALE_MODEL = "4x-AnimeSharp.safetensors"
 UPSCALE = 2.0
+
+# Qwen-Image-2.1 (공식 Comfy-Org 파일 이름)
+ENGINE = "2511"
+UNET21 = "qwen_image_2.1_int8_convrot.safetensors"
+CLIP21 = ("qwen3vl_8b_int8_convrot.safetensors", "qwen3vl_8b_w4a8.safetensors", "qwen3vl_8b_bf16.safetensors")
+VAE21 = "qwen_image_2.1_vae_bf16.safetensors"
+QUALITY21 = {"fast": 12, "high": 25, "max": 40}
+MAXREF = 3
+KEEP_REF_SIZE = False
+USE_CACHE21 = False
 
 SIZE_MAP = {"1536x1024": (1344, 768), "1024x1536": (832, 1216), "1024x1024": (1024, 1024)}
 
@@ -116,6 +136,8 @@ class Comfy:
 
 
 def check_server(c):
+    if ENGINE == "2.1":
+        return check_server21(c)
     try:
         c.get_json("/system_stats", timeout=5)
     except ConnectionError:
@@ -141,6 +163,35 @@ def check_server(c):
         sys.exit("준비가 덜 됐습니다:\n  - " + "\n  - ".join(problems))
 
 
+def check_server21(c):
+    global CLIP, USE_CACHE21
+    try:
+        c.get_json("/system_stats", timeout=5)
+    except ConnectionError:
+        sys.exit("2.1용 ComfyUI에 연결할 수 없습니다. 다른 Anaconda Prompt 창에서 먼저 켜 주세요.\n"
+                 "    conda activate D:\\users\\mrobo\\comfyui21\n    cd /d I:\\AI\\ComfyUI_21\n"
+                 f"    python main.py --listen 127.0.0.1 --port 8189\n(주소: {c.base})")
+    problems = []
+    if c.options("TextEncodeQwenImage21", "prompt") is None:
+        problems.append("TextEncodeQwenImage21 노드가 없습니다. ComfyUI_21을 0.37.0 이상으로 갱신해 주세요 (git pull → pip install -r requirements.txt).")
+    opts = c.options("UNETLoader", "unet_name") or []
+    if UNET21 not in opts:
+        problems.append(f"{UNET21} 파일이 ComfyUI_21\\models\\diffusion_models 에 없습니다. 넣은 뒤 ComfyUI를 다시 켜 주세요.")
+    opts = c.options("CLIPLoader", "clip_name") or []
+    have = [n for n in CLIP21 if n in opts]
+    if have:
+        CLIP = have[0]
+    else:
+        problems.append(f"{CLIP21[0]} (또는 w4a8판) 파일이 ComfyUI_21\\models\\text_encoders 에 없습니다.")
+    if VAE21 not in (c.options("VAELoader", "vae_name") or []):
+        problems.append(f"{VAE21} 파일이 ComfyUI_21\\models\\vae 에 없습니다.")
+    if UPSCALE_MODEL and UPSCALE_MODEL not in (c.options("UpscaleModelLoader", "model_name") or []):
+        problems.append(f"{UPSCALE_MODEL} 파일이 ComfyUI_21\\models\\upscale_models 에 없습니다. 키우지 않으려면 --upscale 0.")
+    USE_CACHE21 = c.options("QwenImage21Cache", "device") is not None
+    if problems:
+        sys.exit("준비가 덜 됐습니다 (2.1):\n  - " + "\n  - ".join(problems))
+
+
 # ---------------------------------------------------------------- 그림 한 장 요청서
 def to_wh(size):
     if size in SIZE_MAP:
@@ -150,10 +201,48 @@ def to_wh(size):
     except Exception:
         return SIZE_MAP["1536x1024"]
     scale = (1024 * 1024 / (w * h)) ** 0.5
-    return max(256, round(w * scale / 16) * 16), max(256, round(h * scale / 16) * 16)
+    m = 32 if ENGINE == "2.1" else 16
+    return max(256, round(w * scale / m) * m), max(256, round(h * scale / m) * m)
+
+
+def build_workflow21(prompt, ref_names, w, h, seed, steps, cfg, prefix):
+    """공식 템플릿(image_qwen_image_2_1_t2i / image_edit)의 노드 연결을 그대로 옮긴 것."""
+    wf = {
+        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": UNET21, "weight_dtype": "default"}},
+        "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": CLIP, "type": "qwen_image", "device": "default"}},
+        "4": {"class_type": "VAELoader", "inputs": {"vae_name": VAE21}},
+        "5": {"class_type": "TextEncodeQwenImage21", "inputs": {"clip": ["3", 0], "prompt": prompt,
+                                                                "negative_prompt": "", "resolution": 1024}},
+        "6": {"class_type": "EmptyLatentImage", "inputs": {"width": w, "height": h, "batch_size": 1}},
+        "9": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["5", 0], "negative": ["5", 1],
+                                                   "latent_image": ["6", 0], "seed": seed, "steps": steps, "cfg": cfg,
+                                                   "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0}},
+        "10": {"class_type": "VAEDecode", "inputs": {"samples": ["9", 0], "vae": ["4", 0]}},
+        "11": {"class_type": "SaveImage", "inputs": {"images": ["10", 0], "filename_prefix": prefix}},
+    }
+    if USE_CACHE21:
+        wf["2"] = {"class_type": "QwenImage21Cache", "inputs": {"model": ["1", 0], "device": "auto", "dtype": "default"}}
+        wf["9"]["inputs"]["model"] = ["2", 0]
+    if ref_names:
+        wf["5"]["inputs"]["vae"] = ["4", 0]
+        for i, name in enumerate(ref_names[:MAXREF], start=1):
+            nid = str(20 + i)
+            wf[nid] = {"class_type": "LoadImage", "inputs": {"image": name}}
+            wf["5"]["inputs"][f"images.image_{i}"] = [nid, 0]
+        if KEEP_REF_SIZE:
+            wf["9"]["inputs"]["latent_image"] = ["5", 2]
+            del wf["6"]
+    if UPSCALE_MODEL and UPSCALE > 1:
+        wf["12"] = {"class_type": "UpscaleModelLoader", "inputs": {"model_name": UPSCALE_MODEL}}
+        wf["13"] = {"class_type": "ImageUpscaleWithModel", "inputs": {"upscale_model": ["12", 0], "image": ["10", 0]}}
+        wf["14"] = {"class_type": "ImageScaleBy", "inputs": {"image": ["13", 0], "upscale_method": "lanczos", "scale_by": UPSCALE / 4.0}}
+        wf["11"]["inputs"]["images"] = ["14", 0]
+    return wf
 
 
 def build_workflow(prompt, ref_names, w, h, seed, steps, cfg, prefix):
+    if ENGINE == "2.1":
+        return build_workflow21(prompt, ref_names, w, h, seed, steps, cfg, prefix)
     wf = {
         "1": {"class_type": "UnetLoaderGGUF", "inputs": {"unet_name": UNET}},
         "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": LORA, "strength_model": 1.0}},
@@ -186,11 +275,11 @@ def build_workflow(prompt, ref_names, w, h, seed, steps, cfg, prefix):
 
 def run_one(c, key, prompt, ref_paths, size, seed, steps, cfg, out_dir, timeout):
     names = []
-    for i, p in enumerate(ref_paths[:3]):
+    for i, p in enumerate(ref_paths[:MAXREF]):
         ext = os.path.splitext(p)[1].lower() or ".png"
         names.append(c.upload(p, f"qwenlocal_{key}_{i}_{uuid.uuid4().hex[:6]}{ext}"))
     w, h = to_wh(size)
-    wf = build_workflow(prompt, names, w, h, seed, steps, cfg, "qwenlocal/" + key)
+    wf = build_workflow(prompt, names, w, h, seed, steps, cfg, ("qwen21/" if ENGINE == "2.1" else "qwenlocal/") + key)
     res = c.post_json("/prompt", {"prompt": wf, "client_id": c.client_id})
     if res.get("node_errors"):
         raise RuntimeError("요청서 오류: " + json.dumps(res["node_errors"], ensure_ascii=False)[:1500])
@@ -251,7 +340,7 @@ def localize(j):
     if LOCAL_MARK in p:
         return p
     import re
-    refs = j.get("refs", [])[:3]
+    refs = j.get("refs", [])[:MAXREF]
     lines = []
     if refs:
         mapping = " ".join(f"Picture {i + 1} is the reference for {ref_label(r)}." for i, r in enumerate(refs))
@@ -276,8 +365,8 @@ def localize(j):
 def warnings_for(j):
     import re
     w = []
-    if len(j.get("refs", [])) > 3:
-        w.append(f"참고 그림 {len(j['refs'])}장 → 앞 3장만 씀 (GPT 권장)")
+    if len(j.get("refs", [])) > MAXREF:
+        w.append(f"참고 그림 {len(j['refs'])}장 → 앞 {MAXREF}장만 씀 (GPT 권장)")
     m = re.search(r"exactly (\d+|three|four|five) characters", j["prompt"])
     if m and m.group(1) not in ("1", "2", "one", "two"):
         w.append("인물 3명 이상 → 로컬은 얼굴이 섞이기 쉬움 (GPT 권장)")
@@ -332,7 +421,9 @@ def load_jobs(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="로컬 Qwen-Image-Edit-2511로 그림 만들기")
+    ap = argparse.ArgumentParser(description="로컬 Qwen(2511 또는 2.1)으로 그림 만들기")
+    ap.add_argument("--engine", choices=["2511", "2.1"], default="2511", help="2511(기본, 포트 8188) · 2.1(새 환경, 포트 8189)")
+    ap.add_argument("--keep-ref-size", action="store_true", help="2.1: 출력 크기를 첫 참고 그림에 맞춤 (편집용)")
     ap.add_argument("package", nargs="?", help="GPT 작업 꾸러미 zip 또는 그 폴더 (그대로 넣으면 됨)")
     ap.add_argument("--text", help="한 장 바로 만들기: 프롬프트(영어 권장)")
     ap.add_argument("--ref", action="append", default=[], help="한 장 모드의 참고 그림 (최대 3번)")
@@ -346,21 +437,32 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--variants", type=int, default=1, help="그림마다 몇 장씩 뽑을지 (2 이상이면 키__v2, 키__v3 …로 저장해 고르기)")
     ap.add_argument("--seed", type=int, default=-1, help="-1이면 매번 무작위")
-    ap.add_argument("--quality", choices=["fast", "high", "max"], default="high", help="fast(4단계)·high(8단계, 기본)·max(30단계)")
-    ap.add_argument("--upscale", type=float, default=2.0, help="결과를 몇 배로 키울지 (0이면 키우지 않음)")
+    ap.add_argument("--quality", choices=["fast", "high", "max"], default="high", help="2511: fast 4·high 8·max 30단계 / 2.1: fast 12·high 25·max 40단계")
+    ap.add_argument("--upscale", type=float, default=None, help="결과를 몇 배로 키울지 (0이면 끔. 기본 2511=2, 2.1=0)")
     ap.add_argument("--steps", type=int, default=0, help="0이면 화질 단계에 맞춤")
     ap.add_argument("--cfg", type=float, default=0, help="0이면 화질 단계에 맞춤")
     ap.add_argument("--timeout", type=int, default=600, help="한 장 최대 대기 초")
-    ap.add_argument("--server", default="http://127.0.0.1:8188")
+    ap.add_argument("--server", default="", help="기본: 2511은 http://127.0.0.1:8188, 2.1은 http://127.0.0.1:8189")
     a = ap.parse_args()
-    global LORA, UPSCALE, UPSCALE_MODEL
-    LORA, qs, qc = QUALITY[a.quality]
+    global LORA, UPSCALE, UPSCALE_MODEL, ENGINE, MAXREF, KEEP_REF_SIZE
+    ENGINE = a.engine
+    if ENGINE == "2.1":
+        LORA, qs, qc = None, QUALITY21[a.quality], 1.0
+        MAXREF, KEEP_REF_SIZE = 10, a.keep_ref_size
+        a.server = a.server or "http://127.0.0.1:8189"
+        if a.upscale is None:
+            a.upscale = 0
+    else:
+        LORA, qs, qc = QUALITY[a.quality]
+        a.server = a.server or "http://127.0.0.1:8188"
+        if a.upscale is None:
+            a.upscale = 2.0
     a.steps = a.steps or qs
     a.cfg = a.cfg or qc
     UPSCALE = a.upscale
     if UPSCALE <= 1:
         UPSCALE_MODEL = None
-    print(f"화질: {a.quality} (단계 {a.steps}, cfg {a.cfg}, LoRA {LORA or '없음'}) · 키우기 {UPSCALE if UPSCALE_MODEL else '끔'}")
+    print(f"엔진: {ENGINE} ({a.server}) · 화질: {a.quality} (단계 {a.steps}, cfg {a.cfg}, LoRA {LORA or '없음'}) · 키우기 {UPSCALE if UPSCALE_MODEL else '끔'}")
 
     base = HERE
     if a.package and not a.text:
@@ -369,7 +471,7 @@ def main():
     a.jobs = a.jobs or os.path.join(HERE, "jobs.jsonl")
     if a.jobs and not a.package:
         base = os.path.dirname(os.path.abspath(a.jobs))
-    a.out = a.out or os.path.join(base if not a.text else HERE, "out")
+    a.out = a.out or os.path.join(base if not a.text else HERE, "out_21" if ENGINE == "2.1" else "out")
     os.makedirs(a.out, exist_ok=True)
     c = Comfy(a.server)
 
@@ -378,8 +480,8 @@ def main():
         for p in a.ref:
             if not os.path.exists(p):
                 sys.exit(f"참고 그림 파일이 없습니다: {p}")
-        if len(a.ref) > 3:
-            print("참고 그림은 3장까지만 씁니다. 앞의 3장만 사용합니다.")
+        if len(a.ref) > MAXREF:
+            print(f"참고 그림은 {MAXREF}장까지만 씁니다. 앞의 {MAXREF}장만 사용합니다.")
         check_server(c)
         key = a.name or time.strftime("quick_%m%d_%H%M%S")
         seed = a.seed if a.seed >= 0 else random.randint(0, 2**31 - 1)
@@ -414,12 +516,12 @@ def main():
     if a.dry_run:
         for j, k in todo:
             refs = j.get("refs", [])
-            more = f"  ※ 참고 {len(refs)}장 중 앞 3장만" if len(refs) > 3 else ""
+            more = f"  ※ 참고 {len(refs)}장 중 앞 {MAXREF}장만" if len(refs) > MAXREF else ""
             print(f"  {k:<26} {j.get('size', '1536x1024'):<10} 참고 {', '.join(refs) or '없음'}{more}")
         return
     check_server(c)
 
-    logp = os.path.join(base, "log.csv")
+    logp = os.path.join(base, "log_21.csv" if ENGINE == "2.1" else "log.csv")
     new = not os.path.exists(logp)
     log = open(logp, "a", newline="", encoding="utf-8")
     wr = csv.writer(log)
@@ -460,7 +562,7 @@ def main():
                     print("  → 그래픽 메모리 부족: 그림 크기를 줄이거나 다른 프로그램을 닫아 주세요.")
                     break
         sec = round(time.time() - t0, 1)
-        wr.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), okey, "ok" if ok else "failed", sec, tries, "qwen-local", f"{a.quality}-steps{a.steps}-x{UPSCALE if UPSCALE_MODEL else 1}", size, ";".join(j.get("refs", [])), msg])
+        wr.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), okey, "ok" if ok else "failed", sec, tries, "qwen-local" if ENGINE == "2511" else "qwen-2.1", f"{a.quality}-steps{a.steps}-x{UPSCALE if UPSCALE_MODEL else 1}", size, ";".join(j.get("refs", [])), msg])
         log.flush()
         if ok:
             made += 1
