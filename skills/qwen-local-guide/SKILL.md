@@ -1,6 +1,6 @@
 ---
 name: qwen-local-guide
-description: 로컬 지침서 — 연구실 그림을 회원님 서버(RTX 5060 Ti, ComfyUI + Qwen-Image-Edit-2511)에서 무료로 만들 때 쓴다. 로컬 작업 꾸러미 만들기, GPT 꾸러미 zip을 로컬로 돌리기, 결과 검수·WebP 변환까지. "로컬로", "Qwen으로", "로컬 지침서" 요청에 쓴다.
+description: 로컬 지침서 — 연구실 그림을 회원님 서버(RTX 5060 Ti, ComfyUI)에서 무료로 만들 때 쓴다. 기본 엔진 Qwen-Image-2.1(--engine 2.1, 포트 8189), 상업용은 Qwen-Image-Edit-2511. 로컬 작업 꾸러미 만들기, GPT 꾸러미 zip을 로컬로 돌리기, 결과 검수·WebP 변환까지. "로컬로", "Qwen으로", "로컬 지침서" 요청에 쓴다.
 ---
 
 # 로컬 지침서 — Qwen-Image-2.1·Qwen-Image-Edit-2511(로컬)로 그림 만들기
