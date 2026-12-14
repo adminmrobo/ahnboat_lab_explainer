@@ -3,7 +3,7 @@ name: qwen-local-guide
 description: 로컬 지침서 — 연구실 그림을 회원님 서버(RTX 5060 Ti, ComfyUI + Qwen-Image-Edit-2511)에서 무료로 만들 때 쓴다. 로컬 작업 꾸러미 만들기, GPT 꾸러미 zip을 로컬로 돌리기, 결과 검수·WebP 변환까지. "로컬로", "Qwen으로", "로컬 지침서" 요청에 쓴다.
 ---
 
-# 로컬 지침서 — Qwen-Image-Edit-2511(로컬)로 그림 만들기
+# 로컬 지침서 — Qwen-Image-2.1·Qwen-Image-Edit-2511(로컬)로 그림 만들기
 
 GPT 지침서(gpt-image-guide)와 같은 흐름이다. 차이는 세 가지다. 실행 파일이 `qwen_local.py`이고, 비용이 없으며, 로컬 모델의 약점(그림 속 글자 찌꺼기, 개수 지시, 나이 표현, 설정 시트 베끼기)을 프롬프트 단계에서 막는다.
 
@@ -18,7 +18,18 @@ GPT 지침서(gpt-image-guide)와 같은 흐름이다. 차이는 세 가지다. 
 - 모델 파일을 새로 넣었으면 ComfyUI를 껐다 켜야 보인다. 노드 화면은 쓰지 않는다.
 - 설치 매뉴얼: Claude Docs "Qwen 로컬 이미지 생성 설치 매뉴얼" 윈도우판 탭.
 
+## 엔진 고르기 — 2.1이 기본 (2026-12-14)
+- 비교 시험 6장(cmp6: 하루 전신·바스트·화남·잠듦, X1 실루엣, 하루+박사 두 명)에서 **2.1이 2511보다 월등히 낫다**(회원님 판정): 고정값(번 2개·가운데 남색 줄·신발), 손, 두 사람 장면, 빈 칠판 지시를 모두 지켰다.
+- **연구실 해설 그림은 `--engine 2.1`**. 유료 강의·회사·상표용 그림은 **2511**(Apache 2.0). 2.1은 Qwen Research License("연구 또는 평가 목적에 한함", 생성물 공개는 명시 없음)라 상업 용도에 쓰지 않는다.
+- 2.1 환경: ComfyUI `I:\AI\ComfyUI_21`, conda `D:\users\mrobo\comfyui21`, 포트 8189. 모델 `qwen_image_2.1_int8_convrot`(diffusion_models), `qwen3vl_8b_int8_convrot`(text_encoders, 메모리 부족이면 w4a8), `qwen_image_2.1_vae_bf16`(vae). 매뉴얼 '2.1 나란히 설치' 탭.
+- 창 1: `conda activate D:\users\mrobo\comfyui21` → `cd /d I:\AI\ComfyUI_21` → `python main.py --listen 127.0.0.1 --port 8189`. 창 2: `python qwen_local.py <꾸러미> --engine 2.1`(서버 주소 자동). 16GB라 **두 서버에서 동시에 그림을 만들지 않는다**.
+- 2.1 설정: 화질 fast 12·high 25(기본)·max 40단계, cfg 1, euler/simple, 키우기 기본 끔(2K까지 바로 그림), 참고 그림 **최대 10장**(첫 장이 바탕), 크기는 32의 배수. 결과 `out_21`·`log_21.csv`(2511의 out과 섞이지 않음).
+- **편집(표정 바꾸기 등)은 `--keep-ref-size` 또는 jobs 줄에 `"keep_ref_size": true`** — 출력 크기를 바탕 그림에 맞춘다. 없이 편집하면 배경에 종이 같은 잡티가 생기고 선이 거칠어졌다(cmp6 화남·잠듦). 편집 프롬프트에 "Keep the background clean smooth pure white … no paper texture, no noise, no grain"도 넣는다.
+- `--text` 한 장 모드는 로컬 규칙(글자 막기)이 붙지 않는다. 시험용으로만 쓰고, 본 그림은 꾸러미로.
+- 서버에 새 qwen_local.py를 넣을 때는 이 저장소의 **커밋 번호 주소**로 curl(main 주소는 캐시로 옛 판이 올 수 있음): `curl -L -o I:\AI\qwen\qwen_local.py https://raw.githubusercontent.com/adminmrobo/ahnboat_lab_explainer/<커밋>/skills/qwen-local-guide/scripts/qwen_local.py`
+
 ## 어떤 그림을 로컬로, 어떤 그림을 GPT로
+(아래 표는 2511 기준. 2.1은 참고 그림 10장까지 받으므로 인물 3명 이상·참고 그림 4장 이상 장면도 먼저 2.1로 시험하고, 안 되면 GPT로.)
 | 로컬(qwen-local) | GPT |
 |---|---|
 | 인물 1~2명 본문 장면, 쉬어 가는 그림, 직접 만들기 A/B, 의도적 실패 | 16비트 픽셀 표지(픽셀 크기가 고르지 않게 나옴) |
@@ -81,10 +92,10 @@ zip 옆에 `<이름>_local` 폴더가 생긴다. 프롬프트는 실행할 때 �
 7. **한 그림에 바꿀 것은 하나** — 직접 만들기 B는 `out:<A키>`를 첫 참고로 붙이고 `Same image. Change only: <한 가지>. Keep the same framing.`
 
 ## 공통 수위 기준
-아래 기준선 블록 4줄을 쓴다(GPT 지침서의 옛 4줄보다 이것이 앞선다)(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). **방송 수준까지**(2026-12-13 완화): 어린이·청소년 전용이 아니므로 성인의 자연스러운 체형과 몸에 맞는 일상복(니트·스타킹·잠옷)은 허용하고, 노출·속옷·비치는 옷·신체 부위에 초점을 맞춘 선정적 자세나 구도는 쓰지 않는다. 얼굴과 비율은 언제나 성인으로 고정한다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
+아래 기준선 블록 4줄을 쓴다(GPT 지침서의 옛 4줄보다 이것이 앞선다)(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). **독자는 성인과 대학생**(어린이용 콘텐츠가 아님, 2026-12-14 회원님 확인). **방송 수준까지**(2026-12-13 완화, 2026-12-14 수영복 추가): 완전한 성인물은 안 되지만 그 선을 넘지 않는 노출은 허용한다. 수영장·바닷가 장면의 **수영복(원피스·비키니)** 허용. 그리고 성인의 자연스러운 체형과 몸에 맞는 일상복(니트·스타킹·잠옷)은 허용하고, 노출·속옷·비치는 옷·신체 부위에 초점을 맞춘 선정적 자세나 구도는 쓰지 않는다. 얼굴과 비율은 언제나 성인으로 고정한다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
 ```
 All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
-Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine; no nudity, no underwear or lingerie, no see-through clothing, no sexualized poses or camera angles that focus on specific body parts.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine; swimwear (one-piece or bikini) in pool or beach scenes is fine; no nudity, no underwear or lingerie, no see-through clothing, no sexualized poses or camera angles that focus on specific body parts.
 No school uniforms or school clothing.
 Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
 ```
@@ -104,7 +115,7 @@ Not resembling any real person or famous character; no text, letters, numbers or
 ## 스크립트 (scripts/)
 | 파일 | 하는 일 |
 |---|---|
-| `qwen_local.py` | 회원님 서버에서 실행. GPT 꾸러미 zip·폴더·jobs.jsonl·`--text` 한 장을 모두 받는다. ComfyUI API로 요청하고, 준비 상태(노드·모델·LoRA·업스케일 파일)를 먼저 검사한다. 로컬 규칙·구도 줄 자동 적용, `--quality fast·high·max`(기본 high)·`--upscale 2`(0이면 끔)·`--dry-run`·`--limit`(파일 수)·`--only`(키 앞부분)·`--variants`·`--size`, `log.csv` 기록. 추가 설치 없음(파이썬 표준 라이브러리만) |
+| `qwen_local.py` | 회원님 서버에서 실행. `--engine 2511|2.1`(2.1: 포트 8189, out_21, `--keep-ref-size`·jobs `keep_ref_size`). GPT 꾸러미 zip·폴더·jobs.jsonl·`--text` 한 장을 모두 받는다. ComfyUI API로 요청하고, 준비 상태(노드·모델·LoRA·업스케일 파일)를 먼저 검사한다. 로컬 규칙·구도 줄 자동 적용, `--quality fast·high·max`(기본 high)·`--upscale 2`(0이면 끔)·`--dry-run`·`--limit`(파일 수)·`--only`(키 앞부분)·`--variants`·`--size`, `log.csv` 기록. 추가 설치 없음(파이썬 표준 라이브러리만) |
 | `pack_jobs.py` | jobs.jsonl 검사 + 로컬 규칙 적용 + 주의 출력 + zip(qwen_jobs/) 묶기 |
 | `contact_sheet.py` | 받은 그림을 이름표와 함께 한 장에 모아 검수 |
 | `import_images.py` | PNG → WebP(가로 1200×675, 표지 1600×900, 세로 600×900), 설정 시트 보관 |

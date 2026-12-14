@@ -7,6 +7,7 @@
          화질 fast 12단계 · high 25단계(기본, 공식 템플릿) · max 40단계, cfg 1, euler/simple.
          키우기 기본 끔(2.1은 2K까지 바로 그림). 참고 그림 최대 10장(첫 장이 바탕).
          --keep-ref-size : 출력 크기를 첫 참고 그림에 맞춤(표정만 바꾸기 같은 편집). 없으면 --size·jobs의 size.
+                           jobs 줄마다 "keep_ref_size": true 로도 켤 수 있다 (편집 줄에 권장: 잡티 방지).
          라이선스: Qwen Research License(연구·평가 목적에 한함). 비교 시험용.
   예) python qwen_local.py --engine 2.1 --text "A cat reading a book" --size 1024x1024 --name t21
       python qwen_local.py 꾸러미.zip --engine 2.1 --limit 2
@@ -546,6 +547,7 @@ def main():
             log.flush()
             continue
         seed = a.seed if a.seed >= 0 else random.randint(0, 2**31 - 1)
+        KEEP_REF_SIZE = ENGINE == "2.1" and (a.keep_ref_size or bool(j.get("keep_ref_size")))
         t0, tries, ok, msg = time.time(), 0, False, ""
         while tries < 2 and not ok:
             tries += 1
