@@ -20,9 +20,9 @@ GPT 지침서(gpt-image-guide)와 같은 흐름이다. 차이는 세 가지다. 
 
 ## 엔진 고르기 — 2.1이 기본 (2026-12-14)
 - 비교 시험 6장(cmp6: 하루 전신·바스트·화남·잠듦, X1 실루엣, 하루+박사 두 명)에서 **2.1이 2511보다 월등히 낫다**(회원님 판정): 고정값(번 2개·가운데 남색 줄·신발), 손, 두 사람 장면, 빈 칠판 지시를 모두 지켰다.
-- **연구실 해설 그림은 `--engine 2.1`**. 유료 강의·회사·상표용 그림은 **2511**(Apache 2.0). 2.1은 Qwen Research License("연구 또는 평가 목적에 한함", 생성물 공개는 명시 없음)라 상업 용도에 쓰지 않는다.
+- **`qwen_local.py`의 기본 엔진은 2.1**(2026-12-14부터, `--engine`을 안 붙이면 2.1). 연구실 해설 그림은 그대로 실행. 유료 강의·회사·상표용 그림만 **`--engine 2511`**(Apache 2.0)을 붙인다. 2.1은 Qwen Research License("연구 또는 평가 목적에 한함", 생성물 공개는 명시 없음)라 상업 용도에 쓰지 않는다.
 - 2.1 환경: ComfyUI `I:\AI\ComfyUI_21`, conda `D:\users\mrobo\comfyui21`, 포트 8189. 모델 `qwen_image_2.1_int8_convrot`(diffusion_models), `qwen3vl_8b_int8_convrot`(text_encoders, 메모리 부족이면 w4a8), `qwen_image_2.1_vae_bf16`(vae). 매뉴얼 '2.1 나란히 설치' 탭.
-- 창 1: `conda activate D:\users\mrobo\comfyui21` → `cd /d I:\AI\ComfyUI_21` → `python main.py --listen 127.0.0.1 --port 8189`. 창 2: `python qwen_local.py <꾸러미> --engine 2.1`(서버 주소 자동). 16GB라 **두 서버에서 동시에 그림을 만들지 않는다**.
+- 창 1: `conda activate D:\users\mrobo\comfyui21` → `cd /d I:\AI\ComfyUI_21` → `python main.py --listen 127.0.0.1 --port 8189`. 창 2: `python qwen_local.py <꾸러미>`(기본 2.1, 서버 주소 자동). 16GB라 **두 서버에서 동시에 그림을 만들지 않는다**.
 - 2.1 설정: 화질 fast 12·high 25(기본)·max 40단계, cfg 1, euler/simple, 키우기 기본 끔(2K까지 바로 그림), 참고 그림 **최대 10장**(첫 장이 바탕), 크기는 32의 배수. 결과 `out_21`·`log_21.csv`(2511의 out과 섞이지 않음).
 - **편집(표정 바꾸기 등)은 `--keep-ref-size` 또는 jobs 줄에 `"keep_ref_size": true`** — 출력 크기를 바탕 그림에 맞춘다. 없이 편집하면 배경에 종이 같은 잡티가 생기고 선이 거칠어졌다(cmp6 화남·잠듦). 편집 프롬프트에 "Keep the background clean smooth pure white … no paper texture, no noise, no grain"도 넣는다.
 - `--text` 한 장 모드는 로컬 규칙(글자 막기)이 붙지 않는다. 시험용으로만 쓰고, 본 그림은 꾸러미로.
@@ -115,7 +115,7 @@ Not resembling any real person or famous character; no text, letters, numbers or
 ## 스크립트 (scripts/)
 | 파일 | 하는 일 |
 |---|---|
-| `qwen_local.py` | 회원님 서버에서 실행. `--engine 2511|2.1`(2.1: 포트 8189, out_21, `--keep-ref-size`·jobs `keep_ref_size`). GPT 꾸러미 zip·폴더·jobs.jsonl·`--text` 한 장을 모두 받는다. ComfyUI API로 요청하고, 준비 상태(노드·모델·LoRA·업스케일 파일)를 먼저 검사한다. 로컬 규칙·구도 줄 자동 적용, `--quality fast·high·max`(기본 high)·`--upscale 2`(0이면 끔)·`--dry-run`·`--limit`(파일 수)·`--only`(키 앞부분)·`--variants`·`--size`, `log.csv` 기록. 추가 설치 없음(파이썬 표준 라이브러리만) |
+| `qwen_local.py` | 회원님 서버에서 실행. `--engine 2.1|2511`(기본 2.1: 포트 8189, out_21, `--keep-ref-size`·jobs `keep_ref_size`). GPT 꾸러미 zip·폴더·jobs.jsonl·`--text` 한 장을 모두 받는다. ComfyUI API로 요청하고, 준비 상태(노드·모델·LoRA·업스케일 파일)를 먼저 검사한다. 로컬 규칙·구도 줄 자동 적용, `--quality fast·high·max`(기본 high)·`--upscale 2`(0이면 끔)·`--dry-run`·`--limit`(파일 수)·`--only`(키 앞부분)·`--variants`·`--size`, `log.csv` 기록. 추가 설치 없음(파이썬 표준 라이브러리만) |
 | `pack_jobs.py` | jobs.jsonl 검사 + 로컬 규칙 적용 + 주의 출력 + zip(qwen_jobs/) 묶기 |
 | `contact_sheet.py` | 받은 그림을 이름표와 함께 한 장에 모아 검수 |
 | `import_images.py` | PNG → WebP(가로 1200×675, 표지 1600×900, 세로 600×900), 설정 시트 보관 |

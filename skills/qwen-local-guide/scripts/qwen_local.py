@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""로컬 ComfyUI로 그림을 만든다. 엔진 두 가지: Qwen-Image-Edit-2511(기본) · Qwen-Image-2.1(--engine 2.1).
+"""로컬 ComfyUI로 그림을 만든다. 엔진 두 가지: Qwen-Image-2.1(기본, 포트 8189) · Qwen-Image-Edit-2511(--engine 2511, 상업용일 때만).
 
 엔진 (--engine)
   2511 : 기존 환경 (ComfyUI I:\\AI\\ComfyUI, 포트 8188). 아래 화질 단계·키우기 설명은 2511 기준.
@@ -443,7 +443,7 @@ def load_jobs(path):
 
 def main():
     ap = argparse.ArgumentParser(description="로컬 Qwen(2511 또는 2.1)으로 그림 만들기")
-    ap.add_argument("--engine", choices=["2511", "2.1"], default="2511", help="2511(기본, 포트 8188) · 2.1(새 환경, 포트 8189)")
+    ap.add_argument("--engine", choices=["2511", "2.1"], default="2.1", help="2.1(기본, 포트 8189) · 2511(상업용일 때만 --engine 2511, 포트 8188)")
     ap.add_argument("--keep-ref-size", action="store_true", help="2.1: 출력 크기를 첫 참고 그림에 맞춤 (편집용)")
     ap.add_argument("package", nargs="?", help="GPT 작업 꾸러미 zip 또는 그 폴더 (그대로 넣으면 됨)")
     ap.add_argument("--text", help="한 장 바로 만들기: 프롬프트(영어 권장)")
