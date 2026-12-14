@@ -7,6 +7,7 @@
          화질 fast 12단계 · high 25단계(기본, 공식 템플릿) · max 40단계, cfg 1, euler/simple.
          키우기 기본 끔(2.1은 2K까지 바로 그림). 참고 그림 최대 10장(첫 장이 바탕).
          --keep-ref-size : 출력 크기를 첫 참고 그림에 맞춤(표정만 바꾸기 같은 편집). 없으면 --size·jobs의 size.
+         꾸러미에서는 "keep_ref_size": true 줄, 또는 첫 참고가 out:이고 "Same image"로 시작하는 편집 줄(구도 바꾸기 framing 줄은 제외)에 자동 적용.
                            jobs 줄마다 "keep_ref_size": true 로도 켤 수 있다 (편집 줄에 권장: 잡티 방지).
          라이선스: Qwen Research License(연구·평가 목적에 한함). 비교 시험용.
   예) python qwen_local.py --engine 2.1 --text "A cat reading a book" --size 1024x1024 --name t21
@@ -274,13 +275,20 @@ def build_workflow(prompt, ref_names, w, h, seed, steps, cfg, prefix):
     return wf
 
 
-def run_one(c, key, prompt, ref_paths, size, seed, steps, cfg, out_dir, timeout):
+def run_one(c, key, prompt, ref_paths, size, seed, steps, cfg, out_dir, timeout, keep_ref=None):
     names = []
     for i, p in enumerate(ref_paths[:MAXREF]):
         ext = os.path.splitext(p)[1].lower() or ".png"
         names.append(c.upload(p, f"qwenlocal_{key}_{i}_{uuid.uuid4().hex[:6]}{ext}"))
     w, h = to_wh(size)
-    wf = build_workflow(prompt, names, w, h, seed, steps, cfg, ("qwen21/" if ENGINE == "2.1" else "qwenlocal/") + key)
+    global KEEP_REF_SIZE
+    saved = KEEP_REF_SIZE
+    if keep_ref is not None:
+        KEEP_REF_SIZE = keep_ref
+    try:
+        wf = build_workflow(prompt, names, w, h, seed, steps, cfg, ("qwen21/" if ENGINE == "2.1" else "qwenlocal/") + key)
+    finally:
+        KEEP_REF_SIZE = saved
     res = c.post_json("/prompt", {"prompt": wf, "client_id": c.client_id})
     if res.get("node_errors"):
         raise RuntimeError("요청서 오류: " + json.dumps(res["node_errors"], ensure_ascii=False)[:1500])
@@ -335,9 +343,21 @@ def ref_label(r):
     return NAME_MAP.get(tok.lower(), tok)
 
 
+EDIT_CLEAN = ("Keep exactly the same clean smooth lineart, the same colors and the same flat clean white background "
+              "as Picture 1; no paper texture, no grain, no noise, no sketchy lines.")
+
+
+def edit_clean(p):
+    """'Same image' 편집 줄에 바탕·선 깨끗하게 유지 줄을 붙인다 (편집 때 잡티가 생기는 것 막기)."""
+    if p.startswith("Same image") and EDIT_CLEAN not in p:
+        first, _, rest = p.partition("\n")
+        return first + "\n" + EDIT_CLEAN + ("\n" + rest if rest else "")
+    return p
+
+
 def localize(j):
     """GPT용 프롬프트를 로컬 Qwen용으로 바꾼다. 이미 바꾼 프롬프트는 그대로 둔다."""
-    p = j["prompt"]
+    p = edit_clean(j["prompt"])
     if LOCAL_MARK in p:
         return p
     import re
@@ -552,7 +572,10 @@ def main():
         while tries < 2 and not ok:
             tries += 1
             try:
-                run_one(c, okey, j["prompt"], refs, size, seed, a.steps, a.cfg, a.out, a.timeout)
+                keep = True if (j.get("keep_ref_size") or (refs and j.get("refs", [""])[0].startswith("out:")
+                                                             and j["prompt"].startswith("Same image")
+                                                             and "Change only the framing" not in j["prompt"].split("\n")[0])) else None
+                run_one(c, okey, j["prompt"], refs, size, seed, a.steps, a.cfg, a.out, a.timeout, keep)
                 ok, msg = True, f"seed {seed}"
             except ConnectionError:
                 log.close()
