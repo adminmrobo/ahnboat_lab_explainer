@@ -92,10 +92,10 @@ zip 옆에 `<이름>_local` 폴더가 생긴다. 프롬프트는 실행할 때 �
 7. **한 그림에 바꿀 것은 하나** — 직접 만들기 B는 `out:<A키>`를 첫 참고로 붙이고 `Same image. Change only: <한 가지>. Keep the same framing.`
 
 ## 공통 수위 기준
-아래 기준선 블록 4줄을 쓴다(GPT 지침서의 옛 4줄보다 이것이 앞선다)(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). **독자는 성인과 대학생**(어린이용 콘텐츠가 아님, 2026-12-14 회원님 확인). **방송 수준까지**(2026-12-13 완화, 2026-12-14 수영복 추가): 완전한 성인물은 안 되지만 그 선을 넘지 않는 노출은 허용한다. 수영장·바닷가 장면의 **수영복(원피스·비키니)** 허용. 그리고 성인의 자연스러운 체형과 몸에 맞는 일상복(니트·스타킹·잠옷)은 허용하고, 알몸·속옷·비치는 옷·성인물 수준 묘사는 쓰지 않는다. 자세와 카메라 구도는 제한하지 않는다(수영 자세 등을 AI가 선정적이라고 잘못 판단해 2026-12-14 해제). 얼굴과 비율은 언제나 성인으로 고정한다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
+아래 기준선 블록 4줄을 쓴다(GPT 지침서의 옛 4줄보다 이것이 앞선다)(전문: fruitfly-lab-expressions `specs/CONTENT_RATING.md`). **독자는 성인과 대학생**(어린이용 콘텐츠가 아님, 2026-12-14 회원님 확인). **방송 수준까지**(2026-12-13 완화, 2026-12-14 수영복 추가): 완전한 성인물은 안 되지만 그 선을 넘지 않는 노출은 허용한다. 수영장·바닷가 장면의 **수영복(원피스·비키니)** 허용. 그리고 성인의 자연스러운 체형과 몸에 맞는 일상복(니트·스타킹·잠옷)은 허용하고, 알몸·속옷·비치는 옷·성인물 수준 묘사는 쓰지 않는다. 자세와 카메라 구도는 제한하지 않는다(수영 자세 등을 AI가 선정적이라고 잘못 판단해 2026-12-14 해제). 낮은 카메라 구도(로우 앵글)도 허용하되 치마·원피스 속(속옷)은 보이지 않게 한다 — 로우 앵글에 치마·원피스면 카메라 줄에 "even from this low angle nothing is visible under the skirt or dress"를 붙인다(2026-12-19). 얼굴과 비율은 언제나 성인으로 고정한다. 온천·목욕 장면은 어깨까지 허용하고, 그때는 인물 설명의 평소 옷차림 문구를 빼고 "bare shoulders above the water, no clothing visible, everything below the shoulders hidden by water and steam, not sexual"로 적는다(옷 입고 탕에 들어가는 그림 방지). 로컬 모델에는 검열 필터가 없으므로 이 기준을 지키는 책임은 프롬프트와 검수에 있다. 모든 프롬프트 끝에 붙인다.
 ```
 All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
-Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
+Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose or camera angle (low angles included, as long as nothing is visible under a skirt or dress); no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.
 No school uniforms or school clothing.
 Not resembling any real person or famous character; no text, letters, numbers or logos in the image.
 ```
