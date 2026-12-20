@@ -276,7 +276,31 @@ def build_workflow(prompt, ref_names, w, h, seed, steps, cfg, prefix):
     return wf
 
 
+def wait_idle(c, limit=7200):
+    """ComfyUI 대기열이 빌 때까지 기다린다 (앞 그림이 아직 돌고 있으면 겹쳐 보내지 않기)."""
+    t0 = time.time()
+    while time.time() - t0 < limit:
+        try:
+            q = c.get_json("/queue")
+            if not q.get("queue_running") and not q.get("queue_pending"):
+                return
+        except Exception:
+            return
+        time.sleep(3)
+
+
+def cancel(c, pid):
+    """시간을 넘긴 그림을 ComfyUI에서 멈추고 대기열에서 지운다."""
+    for path, body in (("/queue", {"delete": [pid]}), ("/interrupt", {})):
+        try:
+            c._req(path, json.dumps(body).encode("utf-8"), {"Content-Type": "application/json"})
+        except Exception:
+            pass
+    wait_idle(c, 300)
+
+
 def run_one(c, key, prompt, ref_paths, size, seed, steps, cfg, out_dir, timeout, keep_ref=None):
+    wait_idle(c)
     names = []
     for i, p in enumerate(ref_paths[:MAXREF]):
         ext = os.path.splitext(p)[1].lower() or ".png"
@@ -317,7 +341,8 @@ def run_one(c, key, prompt, ref_paths, size, seed, steps, cfg, out_dir, timeout,
             if st.get("completed"):
                 raise RuntimeError("완료됐지만 결과 그림이 없습니다.")
         if time.time() - t0 > timeout:
-            raise TimeoutError(f"{timeout}초가 지나도 끝나지 않았습니다.")
+            cancel(c, pid)
+            raise TimeoutError(f"{timeout}초가 지나 멈췄습니다 (건너뜀, 나중에 다시 실행하면 다시 시도).")
 
 
 # ---------------------------------------------------------------- GPT 꾸러미 → 로컬용 프롬프트
@@ -463,7 +488,7 @@ def main():
     ap.add_argument("--upscale", type=float, default=None, help="결과를 몇 배로 키울지 (0이면 끔. 기본 2511=2, 2.1=0)")
     ap.add_argument("--steps", type=int, default=0, help="0이면 화질 단계에 맞춤")
     ap.add_argument("--cfg", type=float, default=0, help="0이면 화질 단계에 맞춤")
-    ap.add_argument("--timeout", type=int, default=600, help="한 장 최대 대기 초")
+    ap.add_argument("--timeout", type=int, default=1200, help="한 장 최대 대기 초 (넘으면 ComfyUI에서 멈추고 다음 장으로)")
     ap.add_argument("--server", default="", help="기본: 2511은 http://127.0.0.1:8188, 2.1은 http://127.0.0.1:8189")
     a = ap.parse_args()
     global LORA, UPSCALE, UPSCALE_MODEL, ENGINE, MAXREF, KEEP_REF_SIZE
@@ -584,6 +609,8 @@ def main():
             except Exception as e:
                 msg = str(e).replace("\n", " ")[:400]
                 print(f"  {okey} 시도 {tries} 실패: {msg}")
+                if isinstance(e, TimeoutError):
+                    break
                 if "out of memory" in msg.lower():
                     print("  → 그래픽 메모리 부족: 그림 크기를 줄이거나 다른 프로그램을 닫아 주세요.")
                     break
