@@ -33,6 +33,8 @@ description: "GPT 지침서 — 연구실 해설 페이지 등에 필요한 그�
 - **직접 만들기 B**: `out:<A키>`를 첫 참고로 붙이고, 프롬프트 끝에 `Same image. Change only: <한 가지>. Keep the same framing.`
 
 ## 공통 수위 기준 (모든 프로젝트 공통, 2026-12-05 · 2026-12-13 완화, 2026-12-14 수영복 허용·자세 제한 해제)
+**2026-12-24 개정(가장 앞선다):** 용사물·드라마·RPG 이야기를 담으므로 **15~18세 등급까지** 쓴다. 성인 인물 사이의 **스킨십·포옹·키스를 허용**하고, **노골적인 성묘사·실제 성행위·유사 성행위가 아니면 허용**한다. 노출 의상과 속옷 차림도 노골적이지 않으면 쓸 수 있고, 유두·성기 노출은 노골적인 묘사로 본다. 모든 인물은 성인으로 그리고, 학생처럼 보이는 차림이나 인물에는 성적인 연출을 겹치지 않는다. 아래의 예전 문구가 이보다 엄하면 이 줄을 따른다.
+
 시리즈 문서에 다른 수위 표기(15세 이상, 리미터 등)가 있어도 이 기준이 앞선다. GPT·Genspark·로컬(Qwen) 요청에 모두 같은 기준을 쓴다. 전문은 fruitfly-lab-expressions `specs/CONTENT_RATING.md`.
 **독자는 성인과 대학생**이다(어린이용 콘텐츠가 아님).
 
@@ -46,7 +48,7 @@ description: "GPT 지침서 — 연구실 해설 페이지 등에 필요한 그�
 모든 프롬프트 끝에 아래 기준선 블록을 그대로 붙인다(인물이 여럿이면 첫 문장의 나이만 고친다).
 ```
 All characters are adults (women in their twenties unless stated) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.
-Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, including see-through fashion layers worn over an opaque inner layer, in any pose or camera angle (low angles included, as long as nothing is visible under a skirt or dress); no nudity, no underwear or lingerie on view, no sexual acts or poses that suggest them, nothing explicit.
+Rated for adult readers (15-18 TV drama and fantasy RPG level): natural adult body shapes, fitted or revealing outfits, affectionate touch, embraces and kisses between adults are fine, in any pose or camera angle (low angles included, as long as nothing is visible under a skirt or dress); no explicit sexual depiction, no sex acts or simulated sex acts, no exposed nipples or genitals.
 School-look fashion (pleated skirt, blazer, ribbon tie) is worn as adult fashion by grown women; no school building or classroom.
 Cosplay-style costumes are fine as generic genre outfits (maid, witch, knight, magical girl, idol) without copying any specific famous character; not resembling any real person; no text, letters, numbers or logos in the image.
 ```
