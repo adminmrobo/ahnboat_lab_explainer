@@ -1,6 +1,6 @@
 {
  "version": "0.3",
- "updated": "2026-11-28",
+ "updated": "2026-12-31",
  "note": "시리즈 개념·문헌 ID 좌석표. 같은 개념이면 이 ID를 쓴다. 뼈대(Area·Topic)는 작성자 초안. 0.3: 분야 뼈대 12개(경제·통계·수학·기하위상·논리·생성형 AI·LLM·데이터·금융·경영·회계·그림)의 영역·주제를 더함.",
  "entries": [
   {
@@ -10114,6 +10114,476 @@
    ],
    "domain": [
     "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/open-research-repository",
+   "type": "Concept",
+   "label_ko": "공개 연구 저장소",
+   "label_en": "Open research repository",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/doi",
+   "type": "Term",
+   "label_ko": "DOI",
+   "label_en": "Digital object identifier",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/image-prompt",
+   "type": "Concept",
+   "label_ko": "프롬프트",
+   "label_en": "Prompt",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:method/color-name-prompting",
+   "type": "Method",
+   "label_ko": "색 이름으로 적기(텍스트)",
+   "label_en": "Writing colors as names (text)",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:method/color-vector-prompting",
+   "type": "Method",
+   "label_ko": "색 코드로 적기(색상 벡터)",
+   "label_en": "Writing colors as codes (color vector)",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:concept/hex-color-code",
+   "type": "Concept",
+   "label_ko": "색 코드",
+   "label_en": "Hex color code",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:method/palette-extraction",
+   "type": "Method",
+   "label_ko": "원본에서 색 뽑기",
+   "label_en": "Palette extraction",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "data",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/color-composition",
+   "type": "Concept",
+   "label_ko": "그림 전체의 색 구성",
+   "label_en": "Color composition of an image",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:method/pose-stick-figure",
+   "type": "Method",
+   "label_ko": "막대 인형으로 자세 전달하기",
+   "label_en": "Pose guide with a stick figure",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:method/local-model-reading",
+   "type": "Method",
+   "label_ko": "로컬 모델로 원본 판독하기",
+   "label_en": "Reading originals with a local model",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:method/qwen-image-2-1-local",
+   "type": "Method",
+   "label_ko": "Qwen-Image-2.1 로컬 생성",
+   "label_en": "Local generation with Qwen-Image-2.1",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:concept/generation-seed",
+   "type": "Concept",
+   "label_ko": "시드",
+   "label_en": "Seed",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:concept/six-conditions",
+   "type": "Concept",
+   "label_ko": "여섯 조건 비교",
+   "label_en": "Six-condition design",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/preset-hypothesis",
+   "type": "Concept",
+   "label_ko": "미리 정한 가설",
+   "label_en": "Hypotheses fixed before measurement",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/pilot-experiment",
+   "type": "Method",
+   "label_ko": "예비 실험",
+   "label_en": "Pilot experiment",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:metric/wasserstein-2-distance",
+   "type": "Metric",
+   "label_ko": "2-바서슈타인 거리",
+   "label_en": "2-Wasserstein distance",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/optimal-matching",
+   "type": "Concept",
+   "label_ko": "가장 적게 움직이는 짝짓기",
+   "label_en": "Optimal matching",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "lab:metric/histogram-intersection",
+   "type": "Metric",
+   "label_ko": "색이 겹치는 비율",
+   "label_en": "Histogram intersection",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:metric/person-area-color-difference",
+   "type": "Metric",
+   "label_ko": "인물 부분의 색 차이",
+   "label_en": "Color difference of the person area",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:metric/amount-of-change",
+   "type": "Metric",
+   "label_ko": "그림이 바뀐 양",
+   "label_en": "Amount of change",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:concept/confidence-interval-95",
+   "type": "Concept",
+   "label_ko": "95% 구간",
+   "label_en": "95% interval",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:dataset/originals-196",
+   "type": "Dataset",
+   "label_ko": "원본 196장",
+   "label_en": "196 original images",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:dataset/generation-records-1176",
+   "type": "Dataset",
+   "label_ko": "생성 기록 1,176건",
+   "label_en": "1,176 generation records",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:limitation/same-name-different-color",
+   "type": "Limitation",
+   "label_ko": "이름은 같은데 색이 다름",
+   "label_en": "One name, different colors",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:limitation/code-not-understood",
+   "type": "Limitation",
+   "label_ko": "색 코드를 알아듣는다는 보장이 없음",
+   "label_en": "No guarantee that a model reads color codes",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:limitation/position-not-measured",
+   "type": "Limitation",
+   "label_ko": "색의 위치는 보지 않음",
+   "label_en": "Color position is ignored",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:limitation/one-model-one-seed",
+   "type": "Limitation",
+   "label_ko": "모델 하나, 원본마다 시드 하나",
+   "label_en": "One model and one seed per original",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:limitation/post-hoc-analysis",
+   "type": "Limitation",
+   "label_ko": "결과를 본 뒤 더한 분석",
+   "label_en": "Analysis added after seeing results",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/noncommercial-image-license",
+   "type": "Concept",
+   "label_ko": "비상업 이용 조건(CC BY-NC 4.0)",
+   "label_en": "Non-commercial license (CC BY-NC 4.0)",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:question/which-form-is-better",
+   "type": "Question",
+   "label_ko": "색은 어떤 방식으로 적는 것이 더 나을까?",
+   "label_en": "Which way of writing colors works better?",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:question/other-models-and-seeds",
+   "type": "Question",
+   "label_ko": "다른 모델과 시드에서도 같은 결과가 나올까?",
+   "label_en": "Do the results hold for other models and seeds?",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/research-flowchart",
+   "type": "Simulation",
+   "label_ko": "움직이는 연구 과정 순서도",
+   "label_en": "Animated research flowchart",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:simulation/two-dot-distance",
+   "type": "Simulation",
+   "label_ko": "점 두 개로 보는 거리 계산",
+   "label_en": "Distance with two dots",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:simulation/change-vs-closeness-plot",
+   "type": "Simulation",
+   "label_ko": "바뀐 양과 가까워진 정도 그래프",
+   "label_en": "Change versus closeness plot",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:simulation/six-condition-viewer",
+   "type": "Simulation",
+   "label_ko": "여섯 조건 결과 비교",
+   "label_en": "Six-condition viewer",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:simulation/color-name-game",
+   "type": "Simulation",
+   "label_ko": "색 이름 맞히기",
+   "label_en": "Color-name game",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:work/ahn2026effects",
+   "type": "Work",
+   "label_ko": "Ahn (2026) Zenodo",
+   "label_en": "Effects of Color Representation on Reproducing Original Images in Local Image Generation: A Comparison of Color Vectors and Text",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:work/butt2025gencolorbench",
+   "type": "Work",
+   "label_ko": "Butt 외 (2025) arXiv",
+   "label_en": "GenColorBench: A Color Evaluation Benchmark for Text-to-Image Generation Models",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
+   ]
+  },
+  {
+   "id": "lab:work/lobashev2025color",
+   "type": "Work",
+   "label_ko": "Lobashev 외 (2025) arXiv",
+   "label_en": "Color Conditional Generation with Sliced Wasserstein Guidance",
+   "pages": [
+    "my_article_09_color_vector_vs_text_lab"
+   ],
+   "domain": [
+    "genai"
    ]
   }
  ]

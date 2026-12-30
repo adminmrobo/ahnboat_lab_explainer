@@ -1,5 +1,10 @@
 # 변경 기록
 
+## 2026-12-31 · 등록부 — 색상 벡터·텍스트 비교 연구 저장소 소개 페이지 ID 39개 추가
+
+- `data/KG_00_registry.json`: `my_article_09_color_vector_vs_text_lab` 지식 색인의 새 ID 39개를 더함(1,035 → 1,074). 주장(Claim)·퀴즈는 넣지 않음.
+- `lab:concept/prompt`·`lab:concept/seed`·`lab:concept/confidence-interval`은 등록부에 없었지만 다른 페이지가 이미 쓰던 이름이라, 새 페이지의 이름을 여기에 맞춘 뒤 등록함.
+
 ## 2026-12-24 · 공통 수위 기준 개정 — 15~18세 등급, 스킨십·포옹·키스 허용
 
 - 계기: 용사물·드라마·RPG 이야기를 담게 되어 회원님이 기준을 정함.
