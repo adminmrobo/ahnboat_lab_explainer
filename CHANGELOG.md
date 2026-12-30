@@ -4,6 +4,8 @@
 
 - `data/KG_00_registry.json`: `my_article_09_color_vector_vs_text_lab` 지식 색인의 새 ID 39개를 더함(1,035 → 1,074). 주장(Claim)·퀴즈는 넣지 않음.
 - `lab:concept/prompt`·`lab:concept/seed`·`lab:concept/confidence-interval`은 등록부에 없었지만 다른 페이지가 이미 쓰던 이름이라, 새 페이지의 이름을 여기에 맞춘 뒤 등록함.
+- 같은 날 바로잡음: 처음 올린 판에는 위 세 개념과 시뮬레이션 5개가 예전 이름으로 들어가 있어 새 이름으로 고침.
+- 시리즈 전체의 겹친 id 812개를 대표 id 586개에 잇는 표를 `ahnboat_lab_cover_status`의 `data/concept_same.json`에 둠.
 
 ## 2026-12-24 · 공통 수위 기준 개정 — 15~18세 등급, 스킨십·포옹·키스 허용
 

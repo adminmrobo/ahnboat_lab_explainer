@@ -10141,7 +10141,7 @@
    ]
   },
   {
-   "id": "lab:concept/image-prompt",
+   "id": "lab:concept/prompt",
    "type": "Concept",
    "label_ko": "프롬프트",
    "label_en": "Prompt",
@@ -10250,7 +10250,7 @@
    ]
   },
   {
-   "id": "lab:concept/generation-seed",
+   "id": "lab:concept/seed",
    "type": "Concept",
    "label_ko": "시드",
    "label_en": "Seed",
@@ -10359,10 +10359,10 @@
    ]
   },
   {
-   "id": "lab:concept/confidence-interval-95",
+   "id": "lab:concept/confidence-interval",
    "type": "Concept",
-   "label_ko": "95% 구간",
-   "label_en": "95% interval",
+   "label_ko": "신뢰구간",
+   "label_en": "Confidence interval",
    "pages": [
     "my_article_09_color_vector_vs_text_lab"
    ],
@@ -10491,7 +10491,7 @@
    ]
   },
   {
-   "id": "lab:simulation/research-flowchart",
+   "id": "lab:sim/research-flowchart",
    "type": "Simulation",
    "label_ko": "움직이는 연구 과정 순서도",
    "label_en": "Animated research flowchart",
@@ -10503,7 +10503,7 @@
    ]
   },
   {
-   "id": "lab:simulation/two-dot-distance",
+   "id": "lab:sim/two-dot-distance",
    "type": "Simulation",
    "label_ko": "점 두 개로 보는 거리 계산",
    "label_en": "Distance with two dots",
@@ -10515,7 +10515,7 @@
    ]
   },
   {
-   "id": "lab:simulation/change-vs-closeness-plot",
+   "id": "lab:sim/change-vs-closeness-plot",
    "type": "Simulation",
    "label_ko": "바뀐 양과 가까워진 정도 그래프",
    "label_en": "Change versus closeness plot",
@@ -10527,7 +10527,7 @@
    ]
   },
   {
-   "id": "lab:simulation/six-condition-viewer",
+   "id": "lab:sim/six-condition-viewer",
    "type": "Simulation",
    "label_ko": "여섯 조건 결과 비교",
    "label_en": "Six-condition viewer",
@@ -10539,7 +10539,7 @@
    ]
   },
   {
-   "id": "lab:simulation/color-name-game",
+   "id": "lab:sim/color-name-game",
    "type": "Simulation",
    "label_ko": "색 이름 맞히기",
    "label_en": "Color-name game",
