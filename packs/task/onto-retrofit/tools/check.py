@@ -18,7 +18,9 @@ DOMAINS = {'ai', 'ml', 'dl', 'neuro', 'rl', 'genai', 'llm', 'crime', 'stats', 'd
            'econ', 'fin', 'biz', 'acct', 'art'}
 try:
     import os as _os
-    _p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..', '..', 'data', 'domains.json')
+    _h = _os.path.dirname(_os.path.abspath(__file__))
+    # 저장소판은 저장소의 data/, 설치판은 스킬 폴더 안의 data/를 읽는다
+    _p = [q for q in (_os.path.join(_h, '..', '..', '..', '..', 'data', 'domains.json'), _os.path.join(_h, '..', 'data', 'domains.json')) if _os.path.exists(q)][0]
     DOMAINS = {d['code'] for d in json.load(open(_p, encoding='utf-8'))['domains']}
 except Exception:
     pass
