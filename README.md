@@ -94,7 +94,7 @@ Claude 계정에 설치한 본 스킬(맨 위 `SKILL.md` + `packs/`)과 `skills/
 | 번역 | `packs/lang/` (지시서 + langpack) | 1.0 / langpack 1.3 | 1.9 |
 | 작업 · 언어 추가 | `packs/task/TASK_add_lang.md` | 1.0 | 1.9 |
 | 작업 · 검수 | `packs/task/TASK_review.md` | 1.0 | 1.9 |
-| 작업 · 온톨로지 보강 | `packs/task/onto-retrofit/` | 1.10 | 1.19 |
+| 작업 · 온톨로지 보강 | `packs/task/onto-retrofit/` | 1.11 | 1.19 |
 
 자세한 의존 관계는 `manifest.json`, 바뀐 내용은 `CHANGELOG.md`.
 
