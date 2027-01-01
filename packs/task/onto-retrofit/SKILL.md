@@ -5,7 +5,7 @@ description: 완성된 해설 HTML의 본문은 그대로 두고 지식 색인(#
 
 # 완성된 HTML 꼬리표 달기 스킬 (ai-lab-retrofit)
 
-> **스킬 정보:** version: 1.9 · targets: Claude, ChatGPT, Gemini, Genspark, 코딩 에이전트(Claude Code, Codex, Cursor 등) 공통 · language: ko
+> **스킬 정보:** version: 1.10 · targets: Claude, ChatGPT, Gemini, Genspark, 코딩 에이전트(Claude Code, Codex, Cursor 등) 공통 · language: ko
 >
 > **자세한 설명:** 이미 완성된 HTML 교육 페이지(단일 파일, 여러 파일로 된 사이트, GitHub 저장소)를 다시 만들지 않고, 본문은 그대로 둔 채 지식 색인(#kg)과 온톨로지·서지 꾸러미(#export)를 덧붙이고, 맨 위 글 표지가 없으면 네 캐릭터 표지의 생성 지시문(Genspark용)과 반영 절차도 함께 다룬다. 그 결과 꾸러미를 KG_00 시리즈 커버리지 지도에 합칠 수 있게 된다. "기존 페이지에 꼬리표 달아 줘", "이 저장소 페이지들 지도에 올려 줘", "완성된 HTML을 온톨로지에 연결" 같은 요청에 쓴다. 새 페이지를 만드는 일은 ai-lab-explainer 스킬이 맡는다.
 >
@@ -696,6 +696,8 @@ else:
 `kgx.js`·`assembler.html`의 종류 색·관계 이름, `check.py`의 허용 목록에 반영했다.
 
 ---
+
+*ai-lab-retrofit v1.10 (2027-01-01): 흰 배경 페이지에서 지식 색인의 관계 그림(어두운 바탕·밝은 글자)과 설명 글자가 잘 안 보이던 것을 고쳤다. `kgx.js`·`assembler.html`의 고정 색을 페이지의 색 변수(`--bg`·`--text`·`--muted`·`--gfp`·`--amber`)로 바꿔, 흰 페이지와 어두운 페이지 모두 읽힌다.*
 
 *ai-lab-retrofit v1.9 (2026-11-28): 무대형 페이지(하루의 실험실)에 색인을 기본으로 다는 절차(15-2c) — `kg/pages/` 꼬리표 + `build_page.py` 끝의 `kg/reapply.py` 호출.*
 
