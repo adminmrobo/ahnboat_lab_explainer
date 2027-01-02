@@ -1,11 +1,11 @@
 {
   "repo": "ahnboat_lab_explainer",
   "author": "안상선 ((주)M-Robo 대표) / Ahn Sangsun",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "core": {
     "id": "ai-lab-explainer",
     "path": "SKILL.md",
-    "version": "1.19",
+    "version": "1.20",
     "builtin_domain": "ai"
   },
   "packs": [

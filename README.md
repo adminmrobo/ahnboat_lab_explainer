@@ -32,7 +32,7 @@ AI에게 줄 때는 위 파일과 자료를 함께 주고 `SKILL.md` 15장의 �
 
 ```
 ahnboat_lab_explainer/
-├─ SKILL.md                         본 스킬 v1.15 (인공지능 규칙 내장)
+├─ SKILL.md                         본 스킬 v1.20 (인공지능 규칙 내장)
 ├─ manifest.json                    팩 목록 · 판 번호 · 필요한 본 스킬 판(core_min)
 ├─ CHANGELOG.md   LICENSE.md
 ├─ packs/
@@ -51,8 +51,8 @@ ahnboat_lab_explainer/
 │     ├─ TASK_review.md             검수 (범용 평가 프롬프트 + 해설 대시보드 연결)
 │     └─ onto-retrofit/             온톨로지 보강 (ai-lab-retrofit v1.7 + O5 파이프라인)
 ├─ skills/                          연구실 스킬 4종 + GPT·로컬 지침서 백업 (계정에 설치된 판과 같게 유지)
-│  ├─ ai-lab-explainer-plain/       v1.2 · 비전공자판 새로 만들기 (교수법 9장 내장)
-│  ├─ ai-lab-extend/                v1.2 · 기존 페이지 업데이트·교안 검토 (교수법 8장 내장)
+│  ├─ ai-lab-explainer-plain/       v1.7 · 비전공자판 새로 만들기 (교수법 9장 내장)
+│  ├─ ai-lab-extend/                v1.3 · 기존 페이지 업데이트·교안 검토 (교수법 8장 내장)
 │  ├─ ai-lab-report-news/           v1.2 · 리포트 동향편 (교수법 11장 내장)
 │  ├─ ai-lab-report-finding/        v1.2 · 리포트 발견편 (교수법 10장 내장)
 │  ├─ gpt-image-guide/              v1.1 · GPT 지침서 (GPT 이미지 API 작업 꾸러미 · 공통 수위 기준)
@@ -87,7 +87,7 @@ Claude 계정에 설치한 본 스킬(맨 위 `SKILL.md` + `packs/`)과 `skills/
 
 | 팩 | 파일 | 판 | 필요한 본 스킬 |
 |---|---|---|---|
-| 본 스킬 | `SKILL.md` | 1.19 | — |
+| 본 스킬 | `SKILL.md` | 1.20 | — |
 | 캐릭터 | `packs/character/CHAR_lab4.md` (+ 그림 팩 1.4, 동작 fight 1.2) | 1.4 | 1.9 |
 | 분야 · 통계 / 경제 / 회계 / 경영 / AI 범죄학 | `packs/domain/DOMAIN_*.md` | 각 1.0 | 1.8 |
 | 분야 · 수학 / 기하·위상 / 논리 / 생성형 AI / LLM / 데이터 / 금융 / 그림 | `packs/domain/DOMAIN_*.md` | 각 1.0 | 1.18 |
