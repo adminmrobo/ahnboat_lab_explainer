@@ -52,7 +52,7 @@ ahnboat_lab_explainer/
 │     └─ onto-retrofit/             온톨로지 보강 (ai-lab-retrofit v1.7 + O5 파이프라인)
 ├─ skills/                          연구실 스킬 4종 + GPT·로컬 지침서 백업 (계정에 설치된 판과 같게 유지)
 │  ├─ ai-lab-explainer-plain/       v1.7 · 비전공자판 새로 만들기 (교수법 9장 내장)
-│  ├─ ai-lab-extend/                v1.3 · 기존 페이지 업데이트·교안 검토 (교수법 8장 내장)
+│  ├─ ai-lab-extend/                v1.4 · 기존 페이지 업데이트·교안 검토 (교수법 8장 내장)
 │  ├─ ai-lab-report-news/           v1.2 · 리포트 동향편 (교수법 11장 내장)
 │  ├─ ai-lab-report-finding/        v1.2 · 리포트 발견편 (교수법 10장 내장)
 │  ├─ gpt-image-guide/              v1.1 · GPT 지침서 (GPT 이미지 API 작업 꾸러미 · 공통 수위 기준)

@@ -6,8 +6,8 @@
 | 폴더 | 무엇 | 상태 |
 |---|---|---|
 | `ai-lab-explainer_v1.19` | 본 스킬(식구 소개를 모든 페이지에 펼치던 판) | v1.20으로 대체 |
-| `ai-lab-explainer-plain_v1.5` | 〃 | v1.7로 대체 |
-| `ai-lab-extend_v1.2` | 〃 | v1.3으로 대체 |
+| `ai-lab-explainer-plain_v1.6` | 〃 | v1.7로 대체 |
+| `ai-lab-extend_v1.3` | 〃 | v1.4로 대체 |
 
 ## 2026-12-13 — 로컬 지침서 고화질판 이전
 | 폴더 | 무엇 | 상태 |
